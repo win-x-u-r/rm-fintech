@@ -24,11 +24,10 @@ To try the site with the form function: `npm run build`, then `npx wrangler dev`
 Until step 3 is done, the form tells visitors it could not send and offers email and WhatsApp instead.
 
 ## Where things are
-- `src/company.js`: domain, phone numbers, WhatsApp, trade licence number
+- `src/company.js`: domain, phone numbers, WhatsApp, YouTube video, trade licence number
 - `src/content.js`: all text, English and Arabic
 - `src/App.jsx`, `src/styles.css`: layout and design
 - `functions/api/contact.js`: sends the contact form
 - `worker/index.js`, `wrangler.jsonc`: Cloudflare setup
 - `scripts/prerender.mjs`: writes the HTML pages, sitemap and search details
-- `media/`: the videos. The build cuts them into parts and `worker/video.js` streams them, which iPhones need
 - `public/`: logo, icons and the image shown when the link is shared

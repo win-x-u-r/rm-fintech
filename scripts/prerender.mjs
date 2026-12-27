@@ -1,7 +1,6 @@
 // Turns the built page into finished HTML for each language, so search engines,
 // link previews and visitors without JavaScript all get the full content.
-import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { render, content, company } from '../.ssr/entry-server.js';
 
@@ -19,7 +18,7 @@ for (const page of ['home', 'privacy']) for (const lang of ['en', 'ar']) {
     description: t.meta.description, email: company.email, telephone: company.mobile.label, areaServed: 'AE',
     address: { '@type': 'PostalAddress', streetAddress: 'AB Center Barsha, Sheikh Zayed Road', addressLocality: 'Dubai', addressCountry: 'AE' },
   }];
-  if (page === 'home') graph.push({ '@type': 'VideoObject', name: t.video.title, description: t.video.text, thumbnailUrl: url('/video-poster.jpg'), contentUrl: url('/video/rm-fintech-e-invoicing-1080p.mp4'), uploadDate: '2026-12-27T00:00:00+04:00', duration: 'PT2M4S', inLanguage: 'en' });
+  if (page === 'home') graph.push({ '@type': 'VideoObject', name: t.video.title, description: t.video.text, thumbnailUrl: url('/video-poster.jpg'), embedUrl: `https://www.youtube.com/embed/${company.youtube}`, uploadDate: '2026-12-27T00:00:00+04:00', duration: 'PT2M4S', inLanguage: 'en' });
   if (page === 'home') graph.push({ '@type': 'FAQPage', inLanguage: lang, mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   const head = `<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}"/>
@@ -47,16 +46,6 @@ for (const page of ['home', 'privacy']) for (const lang of ['en', 'ar']) {
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html);
 }
-// Videos are cut into parts that worker/video.js streams.
-const PART = 2 * 1024 * 1024, manifest = {};
-await mkdir('dist/video', { recursive: true });
-for (const name of (await readdir('media')).filter((n) => n.endsWith('.mp4'))) {
-  const data = await readFile(`media/${name}`);
-  manifest[`/video/${name}`] = { size: data.length, part: PART, etag: `"${createHash('sha256').update(data).digest('hex').slice(0, 20)}"` };
-  for (let i = 0; i * PART < data.length; i++) await writeFile(`dist/video/${name}.part${i}`, data.subarray(i * PART, (i + 1) * PART));
-}
-await writeFile('worker/video-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
-
 const all = Object.values(paths).flatMap((p) => Object.values(p));
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map((p) => `  <url><loc>${url(p)}</loc></url>`).join('\n')}\n</urlset>\n`);
 await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${url('/sitemap.xml')}\n`);

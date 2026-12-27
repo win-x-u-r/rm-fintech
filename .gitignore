@@ -4,4 +4,3 @@ dist
 
 .ssr
 .wrangler
-worker/video-manifest.json
