@@ -11,7 +11,7 @@ const en = {
   talk: 'Let’s talk', book: 'Book a consultation', demo: 'Request an invoiceQ demo', reseller: 'UAE reseller of',
   hero: {
     notice: ['Revenue under AED 50 million?', 'Appoint an e-invoicing provider by 31 March 2027'],
-    h1: ['Finance, in a', 'new ', 'light.'],
+    h1: ['Accounting, in a', 'new ', 'light.'],
     text: 'Navigate the future of finance with confidence. Intelligent e-invoicing, financial management and advisory for businesses across the UAE.',
     explore: 'Explore e-invoicing', visual: 'Illustrative connected invoice workflow',
     invoice: 'Electronic invoice', preview: 'Illustrative preview', total: 'INVOICE TOTAL', ref: 'Invoice reference', currency: 'Currency', structured: 'Structured invoice',
@@ -57,7 +57,7 @@ const en = {
       ['Financial management & CFO', 'Part-time CFO services, cash flow management, financial planning and analysis.', 'Dynamic budgeting, financial modelling, management reporting and internal financial controls.'],
       ['Business advisory', 'Feasibility studies, business plans, market analysis, M&A analysis and due diligence.', 'Company formation, restructuring, project finance and business consulting.'],
       ['Technology & integrations', 'IT consultancy and customized integration to connect your business and finance systems.', 'Support for data analysis, project management and digital finance workflows.'],
-      ['E-invoicing solutions', 'Access invoiceQ through RM Fintech, your UAE reseller.', 'Explore cloud invoicing, system connections and electronic invoice exchange.'],
+      ['E-invoicing solutions', 'Access invoiceQ through RM Fintech, a UAE reseller.', 'Explore cloud invoicing, system connections and electronic invoice exchange.'],
     ],
   },
   industries: {
@@ -137,7 +137,7 @@ const ar = {
   talk: 'تواصل معنا', book: 'احجز استشارة', demo: 'اطلب عرضًا توضيحيًا لمنصة invoiceQ', reseller: 'موزّع في الإمارات لمنصة',
   hero: {
     notice: ['إيراداتك أقل من 50 مليون درهم؟', 'عيّن مزوّد فوترة إلكترونية قبل 31 مارس 2027'],
-    h1: ['المالية', 'برؤية ', 'جديدة.'],
+    h1: ['المحاسبة', 'برؤية ', 'جديدة.'],
     text: 'انطلق نحو مستقبل المالية بثقة. فوترة إلكترونية ذكية وإدارة مالية واستشارات للشركات في جميع أنحاء الإمارات.',
     explore: 'اكتشف الفوترة الإلكترونية', visual: 'رسم توضيحي لمسار فواتير مترابط',
     invoice: 'فاتورة إلكترونية', preview: 'نموذج توضيحي', total: 'إجمالي الفاتورة', ref: 'رقم الفاتورة', currency: 'العملة', structured: 'فاتورة منظّمة',
@@ -183,7 +183,7 @@ const ar = {
       ['الإدارة المالية وخدمات المدير المالي', 'مدير مالي بدوام جزئي، وإدارة التدفقات النقدية، والتخطيط والتحليل المالي.', 'موازنات مرنة، ونماذج مالية، وتقارير إدارية، وضوابط مالية داخلية.'],
       ['استشارات الأعمال', 'دراسات الجدوى، وخطط الأعمال، وتحليل السوق، وتحليل الاندماج والاستحواذ، والعناية الواجبة.', 'تأسيس الشركات، وإعادة الهيكلة، وتمويل المشاريع، واستشارات الأعمال.'],
       ['التقنية والتكامل', 'استشارات تقنية المعلومات وتكامل مخصص لربط أنظمة أعمالك وأنظمتك المالية.', 'دعم تحليل البيانات وإدارة المشاريع والعمليات المالية الرقمية.'],
-      ['حلول الفوترة الإلكترونية', 'احصل على invoiceQ عبر RM Fintech، موزّعك في الإمارات.', 'اكتشف الفوترة السحابية وربط الأنظمة وتبادل الفواتير إلكترونيًا.'],
+      ['حلول الفوترة الإلكترونية', 'احصل على invoiceQ عبر RM Fintech، الموزّع في الإمارات.', 'اكتشف الفوترة السحابية وربط الأنظمة وتبادل الفواتير إلكترونيًا.'],
     ],
   },
   industries: {
