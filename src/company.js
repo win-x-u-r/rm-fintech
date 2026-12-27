@@ -8,7 +8,7 @@ export const company = {
   mobile: { label: '+971 55 883 5192', href: 'tel:+971558835192' },
   whatsapp: '971558835192', // digits only; set to '' to hide every WhatsApp link
   tradeLicence: '', // e.g. '1234567'; shown in the footer once filled in
-  privacyUpdated: '2026-12-26',
+  privacyUpdated: '2026-12-27',
 };
 
 export const sources = {

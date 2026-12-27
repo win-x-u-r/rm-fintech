@@ -24,10 +24,30 @@ function Btn({ children, href, onClick, secondary = false, ...rest }) {
   return href ? <a className={className} href={href} {...rest}>{children}</a> : <button type="button" className={className} onClick={onClick} {...rest}>{children}</button>;
 }
 
+// E-invoicing questions, asked once per legal entity. Keys must match functions/api/contact.js.
+const surveyFields = [['entityName', 'text'], ['independentVat', 'choice'], ['groupVat', 'choice'], ['arSystem', 'text'], ['apSystem', 'text'], ['invoicesOut', 'number'], ['invoicesIn', 'number'], ['over50m', 'choice']];
+const maxEntities = 10;
+
+function Survey({ s, entities, setEntities }) {
+  const box = useRef(), focusId = useRef(null);
+  useEffect(() => { if (focusId.current !== null) { box.current.querySelector(`[name="${focusId.current}.entityName"]`)?.focus(); focusId.current = null; } }, [entities]);
+  const add = () => { const id = Math.max(...entities) + 1; focusId.current = id; setEntities([...entities, id]); };
+  const remove = (id) => { const rest = entities.filter((x) => x !== id); focusId.current = rest[rest.length - 1]; setEntities(rest); };
+  return <div className="survey" ref={box}><div className="survey-head"><b>{s.title}</b><p>{s.intro}</p></div>
+    {entities.map((id, i) => <fieldset key={id}><legend>{s.entity} {i + 1}</legend>{entities.length > 1 && <button type="button" className="survey-remove" onClick={() => remove(id)} aria-label={`${s.remove}: ${s.entity} ${i + 1}`}>{s.remove}</button>}
+      <div className="survey-grid">{surveyFields.map(([key, type]) => { const name = `${id}.${key}`; return <label key={key} className={key === 'entityName' || key === 'over50m' ? 'wide' : undefined}><span>{s.fields[key]}</span>{type === 'choice'
+        ? <select name={name} defaultValue=""><option value="">{s.select}</option><option value="yes">{s.yes}</option><option value="no">{s.no}</option></select>
+        : type === 'number' ? <input name={name} type="number" min="0" max="999999999" step="1" inputMode="numeric" placeholder={s.countPh} />
+          : <input name={name} maxLength={150} placeholder={key === 'entityName' ? undefined : s.systemPh} />}</label>; })}</div></fieldset>)}
+    {entities.length < maxEntities && <button type="button" className="survey-add" onClick={add}><Plus size={17} />{s.add}</button>}</div>;
+}
+
 function ContactDialog({ t, topic, onClose }) {
   const dialog = useRef(), first = useRef(), result = useRef();
-  const [state, setState] = useState('idle'), [draft, setDraft] = useState('');
-  const f = t.form;
+  const [state, setState] = useState('idle'), [draft, setDraft] = useState(''), [entities, setEntities] = useState([0]);
+  const f = t.form, s = f.survey;
+  const [interest, setInterest] = useState(topic === t.demo ? f.options[0] : f.options[1]);
+  const wantsInvoiceQ = interest === f.options[0];
   useEffect(() => {
     // A native modal dialog keeps keyboard focus inside and restores it on close.
     const d = dialog.current;
@@ -40,8 +60,11 @@ function ContactDialog({ t, topic, onClose }) {
   async function submit(e) {
     e.preventDefault();
     if (state === 'sending') return;
-    const data = { ...Object.fromEntries(new FormData(e.currentTarget)), topic };
-    setDraft(`${f.name}: ${data.name}\n${f.company}: ${data.company}\n${f.email}: ${data.email}\n${f.interest}: ${data.interest}\n\n${data.message}`);
+    const form = new FormData(e.currentTarget), data = { topic };
+    for (const key of ['name', 'company', 'email', 'interest', 'message', 'website']) data[key] = form.get(key) || '';
+    if (wantsInvoiceQ) data.entities = entities.map((id) => Object.fromEntries(surveyFields.map(([key]) => [key, (form.get(`${id}.${key}`) || '').trim()]))).filter((x) => Object.values(x).some(Boolean));
+    const answers = (data.entities || []).map((x, i) => `\n\n${s.entity} ${i + 1}` + surveyFields.filter(([key]) => x[key]).map(([key, type]) => `\n${s.fields[key]}: ${type === 'choice' ? s[x[key]] : x[key]}`).join('')).join('');
+    setDraft(`${f.name}: ${data.name}\n${f.company}: ${data.company}\n${f.email}: ${data.email}\n${f.interest}: ${data.interest}\n\n${data.message}${answers}`);
     setState('sending');
     try {
       const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout?.(15000) });
@@ -58,7 +81,8 @@ function ContactDialog({ t, topic, onClose }) {
         <form onSubmit={submit}>
           <div className="form-row"><label>{f.name}<input ref={first} name="name" required maxLength={100} autoComplete="name" placeholder={f.namePh} /></label><label>{f.company}<input name="company" required maxLength={150} autoComplete="organization" placeholder={f.companyPh} /></label></div>
           <label>{f.email}<input type="email" name="email" dir="ltr" required maxLength={200} autoComplete="email" placeholder="you@company.com" /></label>
-          <label>{f.interest}<select name="interest" defaultValue={topic === t.demo ? f.options[0] : f.options[1]}>{f.options.map((o) => <option key={o}>{o}</option>)}</select></label>
+          <label>{f.interest}<select name="interest" value={interest} onChange={(e) => setInterest(e.target.value)}>{f.options.map((o) => <option key={o}>{o}</option>)}</select></label>
+          {wantsInvoiceQ && <Survey s={s} entities={entities} setEntities={setEntities} />}
           <label>{f.message}<textarea name="message" rows="3" maxLength={4000} placeholder={f.messagePh} /></label>
           <div className="trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
           <button className="btn primary" type="submit" aria-disabled={state === 'sending'}>{state === 'sending' ? f.sending : f.send}</button>

@@ -5,6 +5,15 @@
 //   CONTACT_FROM    e.g. RM Fintech website <website@rmfintech.com> (domain verified in Resend)
 //   CONTACT_TO      optional, defaults to Sales@RmFintech.com
 const LIMITS = { name: 100, company: 150, email: 200, interest: 100, topic: 100, message: 4000 };
+// E-invoicing questionnaire: one set of answers per legal entity. Keys match src/App.jsx.
+const SURVEY = [
+  ['entityName', 'Legal entity name', 'text'], ['independentVat', 'Independent VAT', 'choice'], ['groupVat', 'Part of group VAT', 'choice'],
+  ['arSystem', 'ERP/system - accounts receivable', 'text'], ['apSystem', 'ERP/system - accounts payable', 'text'],
+  ['invoicesOut', 'Invoices OUT per year (B2B & B2G)', 'number'], ['invoicesIn', 'Invoices IN per year (B2B & B2G)', 'number'],
+  ['over50m', 'Annual revenue AED 50M or more (UAE phase 1)', 'choice'],
+];
+const VALID = { text: (v) => v.length <= 150, choice: (v) => v === 'yes' || v === 'no', number: (v) => /^\d{1,9}$/.test(v) };
+const MAX_ENTITIES = 10;
 const reply = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const oneLine = (s) => s.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
@@ -12,7 +21,7 @@ const oneLine = (s) => s.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
 export async function onRequestPost({ request, env }) {
   const origin = request.headers.get('origin');
   if (origin && origin !== new URL(request.url).origin) return reply(403, { error: 'forbidden' });
-  if (Number(request.headers.get('content-length') || 0) > 20000) return reply(413, { error: 'too_large' });
+  if (Number(request.headers.get('content-length') || 0) > 60000) return reply(413, { error: 'too_large' });
 
   let data;
   try { data = await request.json(); } catch { return reply(400, { error: 'invalid' }); }
@@ -30,6 +39,19 @@ export async function onRequestPost({ request, env }) {
   for (const key of ['name', 'company', 'email']) if (!f[key]) return reply(400, { error: 'invalid', field: key });
   if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(f.email)) return reply(400, { error: 'invalid', field: 'email' });
 
+  const entities = data.entities ?? [];
+  if (!Array.isArray(entities) || entities.length > MAX_ENTITIES) return reply(400, { error: 'invalid', field: 'entities' });
+  let survey = '';
+  for (const [i, entity] of entities.entries()) {
+    survey += `\n--- Legal entity ${i + 1} ---\n`;
+    for (const [key, label, type] of SURVEY) {
+      const value = typeof entity?.[key] === 'string' ? oneLine(entity[key]) : '';
+      if (value && !VALID[type](value)) return reply(400, { error: 'invalid', field: key });
+      survey += `${label}: ${type === 'choice' && value ? (value === 'yes' ? 'Yes' : 'No') : value || '-'}\n`;
+    }
+  }
+  if (survey) survey = `\nE-INVOICING QUESTIONNAIRE\n${survey}`;
+
   if (!env.RESEND_API_KEY || !env.CONTACT_FROM) {
     console.error('Contact form: RESEND_API_KEY or CONTACT_FROM is not set');
     return reply(503, { error: 'not_configured' });
@@ -43,7 +65,7 @@ export async function onRequestPost({ request, env }) {
         to: [env.CONTACT_TO || 'Sales@RmFintech.com'],
         reply_to: f.email,
         subject: `${f.topic || 'Website enquiry'}: ${f.company}`,
-        text: `Name: ${f.name}\nCompany: ${f.company}\nEmail: ${f.email}\nInterested in: ${f.interest || '-'}\n\n${f.message || '(no message)'}\n`,
+        text: `Name: ${f.name}\nCompany: ${f.company}\nEmail: ${f.email}\nInterested in: ${f.interest || '-'}\n\n${f.message || '(no message)'}\n${survey}`,
       }),
     });
     if (!sent.ok) {

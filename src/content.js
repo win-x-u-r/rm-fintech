@@ -106,6 +106,15 @@ const en = {
   form: {
     kicker: 'CONTACT RM FINTECH', intro: 'Tell us a little about your business and we’ll get back to you by email.', close: 'Close dialog',
     name: 'Name', namePh: 'Your name', company: 'Company', companyPh: 'Company name', email: 'Work email', interest: 'Interested in', message: 'Message', messagePh: 'Tell us about your needs',
+    survey: {
+      title: 'E-invoicing questionnaire', intro: 'Optional. A few details that help us prepare an accurate answer.', entity: 'Legal entity', add: 'Add another legal entity', remove: 'Remove',
+      select: 'Select', yes: 'Yes', no: 'No', systemPh: 'e.g. SAP, Odoo, Excel', countPh: 'e.g. 1200',
+      fields: {
+        entityName: 'Legal entity name', independentVat: 'Independent VAT registration?', groupVat: 'Part of a VAT group?',
+        arSystem: 'ERP/system for accounts receivable', apSystem: 'ERP/system for accounts payable',
+        invoicesOut: 'Invoices issued per year (B2B & B2G)', invoicesIn: 'Invoices received per year (B2B & B2G)', over50m: 'Annual revenue of AED 50 million or more?',
+      },
+    },
     options: ['invoiceQ e-invoicing', 'Financial consultancy', 'Accounting & bookkeeping', 'VAT & corporate tax', 'Technology integrations', 'Other services'],
     send: 'Send message', sending: 'Sending…', sentTitle: 'Thank you. Your message has been sent.', sentText: 'We’ll reply to the email address you gave us.', done: 'Close',
     failed: 'Sorry, your message could not be sent. Your details are still here, so you can try again or send them another way:', byEmail: 'Send by email', byWhatsapp: 'Send by WhatsApp',
@@ -115,7 +124,7 @@ const en = {
     title: 'Privacy policy', description: 'How RM Fintech Consultants LLC handles personal data sent through this website.', updated: 'Last updated', back: 'Back to the website',
     intro: 'This policy explains how RM Fintech Consultants LLC (“RM Fintech”, “we”) handles personal data sent to us through this website.',
     sections: [
-      ['What we collect', ['When you use the contact form, we receive your name, company, work email, the service you are interested in and your message. If you email, call or message us on WhatsApp, we receive the details you choose to share.', 'This website has no accounts and does not use advertising or analytics cookies.']],
+      ['What we collect', ['When you use the contact form, we receive your name, company, work email, the service you are interested in and your message. If you fill in the e-invoicing questionnaire, we also receive those answers, such as legal entity names, VAT registration, accounting systems, invoice volumes and revenue band. If you email, call or message us on WhatsApp, we receive the details you choose to share.', 'This website has no accounts and does not use advertising or analytics cookies.']],
       ['How we use it', ['We use your details to answer your enquiry, prepare a proposal or arrange an invoiceQ demonstration that you asked for. We do not sell personal data.']],
       ['Who receives it', ['Your enquiry is delivered to our sales inbox. The website is hosted by Cloudflare and form messages are delivered by Resend; both process data on our behalf and may do so outside the UAE. If you contact us on WhatsApp, WhatsApp’s own privacy policy also applies.', 'If you ask for an invoiceQ demonstration or service, we share the details needed for it with invoiceQ. We may also disclose data where the law requires it.']],
       ['How long we keep it', ['We keep enquiries for as long as needed to respond and follow up, and longer only where you become a client or the law requires it.']],
@@ -232,6 +241,15 @@ const ar = {
   form: {
     kicker: 'تواصل مع RM Fintech', intro: 'أخبرنا قليلًا عن أعمالك وسنرد عليك عبر البريد الإلكتروني.', close: 'إغلاق النافذة',
     name: 'الاسم', namePh: 'اسمك', company: 'الشركة', companyPh: 'اسم الشركة', email: 'البريد الإلكتروني للعمل', interest: 'الخدمة المطلوبة', message: 'الرسالة', messagePh: 'أخبرنا عن احتياجاتك',
+    survey: {
+      title: 'استبيان الفوترة الإلكترونية', intro: 'اختياري. تفاصيل قليلة تساعدنا على إعداد رد دقيق.', entity: 'الكيان القانوني', add: 'إضافة كيان قانوني آخر', remove: 'إزالة',
+      select: 'اختر', yes: 'نعم', no: 'لا', systemPh: 'مثل SAP أو Odoo أو Excel', countPh: 'مثال: 1200',
+      fields: {
+        entityName: 'اسم الكيان القانوني', independentVat: 'تسجيل مستقل في ضريبة القيمة المضافة؟', groupVat: 'ضمن مجموعة ضريبية؟',
+        arSystem: 'نظام ERP للحسابات المدينة', apSystem: 'نظام ERP للحسابات الدائنة',
+        invoicesOut: 'عدد الفواتير الصادرة سنويًا (B2B وB2G)', invoicesIn: 'عدد الفواتير الواردة سنويًا (B2B وB2G)', over50m: 'هل الإيرادات السنوية 50 مليون درهم أو أكثر؟',
+      },
+    },
     options: ['الفوترة الإلكترونية مع invoiceQ', 'استشارات مالية', 'المحاسبة ومسك الدفاتر', 'ضريبة القيمة المضافة وضريبة الشركات', 'التكامل التقني', 'خدمات أخرى'],
     send: 'إرسال الرسالة', sending: 'جارٍ الإرسال…', sentTitle: 'شكرًا لك. تم إرسال رسالتك.', sentText: 'سنرد على عنوان البريد الإلكتروني الذي زوّدتنا به.', done: 'إغلاق',
     failed: 'عذرًا، تعذّر إرسال رسالتك. بياناتك ما زالت محفوظة هنا، ويمكنك المحاولة مجددًا أو إرسالها بطريقة أخرى:', byEmail: 'إرسال بالبريد الإلكتروني', byWhatsapp: 'إرسال عبر واتساب',
@@ -241,7 +259,7 @@ const ar = {
     title: 'سياسة الخصوصية', description: 'كيف تتعامل شركة RM Fintech Consultants LLC مع البيانات الشخصية المرسلة عبر هذا الموقع.', updated: 'آخر تحديث', back: 'العودة إلى الموقع',
     intro: 'توضّح هذه السياسة كيف تتعامل شركة RM Fintech Consultants LLC («RM Fintech» أو «نحن») مع البيانات الشخصية المرسلة إلينا عبر هذا الموقع.',
     sections: [
-      ['البيانات التي نجمعها', ['عند استخدام نموذج التواصل، نتلقى اسمك واسم شركتك وبريدك الإلكتروني للعمل والخدمة المطلوبة ورسالتك. وإذا راسلتنا بالبريد أو اتصلت بنا أو تواصلت معنا عبر واتساب، نتلقى البيانات التي تختار مشاركتها.', 'لا يتضمن هذا الموقع حسابات للمستخدمين، ولا يستخدم ملفات تعريف ارتباط للإعلانات أو التحليلات.']],
+      ['البيانات التي نجمعها', ['عند استخدام نموذج التواصل، نتلقى اسمك واسم شركتك وبريدك الإلكتروني للعمل والخدمة المطلوبة ورسالتك. وإذا أجبت عن استبيان الفوترة الإلكترونية، نتلقى أيضًا إجاباتك، مثل أسماء الكيانات القانونية والتسجيل الضريبي والأنظمة المحاسبية وعدد الفواتير وفئة الإيرادات. وإذا راسلتنا بالبريد أو اتصلت بنا أو تواصلت معنا عبر واتساب، نتلقى البيانات التي تختار مشاركتها.', 'لا يتضمن هذا الموقع حسابات للمستخدمين، ولا يستخدم ملفات تعريف ارتباط للإعلانات أو التحليلات.']],
       ['كيف نستخدمها', ['نستخدم بياناتك للرد على استفسارك أو إعداد عرض أو ترتيب عرض توضيحي لمنصة invoiceQ بناءً على طلبك. ولا نبيع البيانات الشخصية.']],
       ['من يتلقاها', ['يصل استفسارك إلى بريد قسم المبيعات لدينا. يستضيف الموقع Cloudflare، وتوصل رسائل النموذج خدمة Resend؛ وكلتاهما تعالجان البيانات نيابةً عنا وقد يتم ذلك خارج الإمارات. وإذا تواصلت معنا عبر واتساب، تسري أيضًا سياسة الخصوصية الخاصة بواتساب.', 'إذا طلبت عرضًا توضيحيًا أو خدمة من invoiceQ، نشارك معها البيانات اللازمة لذلك. وقد نفصح عن البيانات أيضًا عندما يقتضي القانون ذلك.']],
       ['مدة الاحتفاظ بها', ['نحتفظ بالاستفسارات طوال المدة اللازمة للرد والمتابعة، ولا نحتفظ بها مدة أطول إلا إذا أصبحت عميلًا لدينا أو اقتضى القانون ذلك.']],
