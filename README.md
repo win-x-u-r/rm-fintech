@@ -30,4 +30,5 @@ Until step 3 is done, the form tells visitors it could not send and offers email
 - `functions/api/contact.js`: sends the contact form
 - `worker/index.js`, `wrangler.jsonc`: Cloudflare setup
 - `scripts/prerender.mjs`: writes the HTML pages, sitemap and search details
+- `media/`: the videos. The build cuts them into parts and `worker/video.js` streams them, which iPhones need
 - `public/`: logo, icons and the image shown when the link is shared

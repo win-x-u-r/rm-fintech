@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { FileText, CheckCircle2, Globe2, Layers3, Workflow, Calculator, Landmark, ChartNoAxesCombined, BriefcaseBusiness, ArrowUpRight, ArrowRight, ChevronDown, Menu, X, Building2, Car, Factory, Plane, ShieldCheck, Users, Mail, Phone, MapPin, Monitor, Check, Plus, Minus, MoveRight, Network, MessageCircle, CalendarClock } from 'lucide-react';
+import { FileText, CheckCircle2, Globe2, Layers3, Workflow, Calculator, Landmark, ChartNoAxesCombined, BriefcaseBusiness, ArrowUpRight, ArrowRight, ChevronDown, Menu, X, Building2, Car, Factory, Plane, ShieldCheck, Users, Mail, Phone, MapPin, Monitor, Check, Plus, Minus, MoveRight, Network, MessageCircle, CalendarClock, Play } from 'lucide-react';
 import { company, sources } from './company.js';
 import { content } from './content.js';
 
@@ -94,6 +94,18 @@ function ContactDialog({ t, topic, onClose }) {
   </dialog>;
 }
 
+function Video({ v }) {
+  const player = useRef();
+  // The browser's own controls stay on until JavaScript has loaded, so the video always works.
+  const [started, setStarted] = useState(false), [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const file = (size) => `/video/rm-fintech-e-invoicing-${size}.mp4`;
+  return <div className="video-block reveal" id="video"><div className="video-head"><div><div className="small-label">{v.kicker}</div><h3>{v.title}</h3></div><p>{v.text}{v.note && <small>{v.note}</small>}</p></div>
+    <div className="video-frame"><video ref={player} controls={started || !ready} playsInline preload="none" poster="/video-poster.jpg" width="1920" height="1080" aria-label={v.label} onPlay={() => setStarted(true)} onEnded={() => { setStarted(false); player.current.load(); }}>
+      <source src={file('720p')} type="video/mp4" media="(max-width: 700px)" /><source src={file('1080p')} type="video/mp4" /></video>
+      {ready && !started && <button type="button" className="video-play" onClick={() => { setStarted(true); player.current.play().catch(() => {}); player.current.focus(); }}><span className="video-play-icon"><Play size={34} fill="currentColor" /></span><span className="video-play-label">{v.play}</span></button>}</div></div>;
+}
+
 function Footer({ t, base = '' }) {
   const [year, setYear] = useState(() => Number(company.privacyUpdated.slice(0, 4)));
   useEffect(() => setYear(new Date().getFullYear()), []);
@@ -146,6 +158,7 @@ export default function App({ lang }) {
 <section className="hero"><div className="hero-glow" /><div className="container hero-inner"><div className="hero-copy"><a className="hero-notice" href="#deadlines"><CalendarClock size={18} /><span><b>{hero.notice[0]}</b> {hero.notice[1]}</span><ArrowRight className="flip" size={16} /></a><h1>{hero.h1[0]}{' '}<br />{hero.h1[1]}<span>{hero.h1[2]}</span></h1><p>{hero.text}</p><div className="hero-actions"><Btn href="#invoiceq">{hero.explore}</Btn><Btn secondary onClick={() => open(t.book)}>{t.book}</Btn></div><div className="partner-line"><span>{t.reseller}</span><InvoiceQ /></div></div>
 <div className="hero-visual" role="img" aria-label={hero.visual}><div className="orb"><div className="orb-ring r1" /><div className="orb-ring r2" /><div className="orb-ring r3" /></div><div className="visual-grid" /><div className="hero-invoice glass"><div className="invoice-top"><span className="file-icon"><FileText size={23} /></span><div><b>{hero.invoice}</b><small>{hero.preview}</small></div><span className="receipt-check"><Check size={17} /></span></div><div className="amount"><small>{hero.total}</small><span dir="ltr">AED <b>12,450.00</b></span></div><div className="invoice-lines"><span>{hero.ref}</span><b>INV-001</b></div><div className="invoice-lines"><span>{hero.currency}</span><b>AED</b></div><div className="invoice-bottom"><div className="barcode" /><span>{hero.structured}</span></div></div><div className="float-card glass connection"><span className="float-icon"><Workflow size={20} /></span><div><b>{hero.connected}</b><small>{hero.connectedSub}</small></div></div><div className="float-card glass success"><CheckCircle2 size={24} /><div><b>{hero.ready}</b><small>{hero.readySub}</small></div></div><div className="visual-caption">{hero.caption}</div></div></div><div className="hero-bottom container"><span>{hero.place}</span><a href="#invoiceq">{hero.more} <ChevronDown size={16} /></a></div></section>
 <section className="partner-section" id="invoiceq"><div className="container"><div className="partner-intro reveal"><div className="kicker dark-kicker">{partner.kicker}</div><h2><Lines lines={partner.h2} /></h2><p>{partner.text}</p><div className="partner-lockup"><span className="partner-brand-logo" role="img" aria-label={company.legalName} /><span className="lock-divider" /><InvoiceQ /></div><a className="accredited" href={sources.accredited} target="_blank" rel="noreferrer"><ShieldCheck size={20} /><span>{partner.accredited}</span><ArrowUpRight size={16} /></a></div>
+<Video v={t.video} />
 <div className="deadlines reveal" id="deadlines"><div className="deadlines-head"><div className="small-label">{deadlines.label}</div><h3>{deadlines.h3}</h3></div><div className="deadline-grid">{deadlines.groups.map((g, i) => <article key={g.who} className={'deadline-card' + (i ? '' : ' main')}><h4>{g.who}</h4><dl>{g.dates.map(([label, date]) => <div key={label}><dt>{label}</dt><dd>{date}</dd></div>)}</dl><button type="button" className="text-link" onClick={() => open(t.demo)}>{g.cta} <ArrowRight className="flip" size={17} /></button></article>)}</div><small>{deadlines.note} <a href={sources.deadlines} target="_blank" rel="noreferrer">{deadlines.source}</a>.</small></div>
 <div className="bento"><article className="bento-card bento-main"><div><div className="small-label">{bento.main[0]}</div><h3><Lines lines={bento.main[1]} /></h3><p>{bento.main[2]}</p></div><div className="mini-dashboard"><div className="dash-head"><span><span className="tiny-dot" /> {bento.dash}</span><small>{bento.dashNote}</small></div>{[['INV-001', 'AED 12,450'], ['INV-002', 'AED 4,800'], ['INV-003', 'AED 2,100']].map((r, i) => <div className="dash-row" key={r[0]}><FileText size={16} /><b>{r[0]}</b><span dir="ltr">{r[1]}</span><small className={'status status-' + i}>{bento.status[i]}</small></div>)}</div></article>
 <article className="bento-card integration"><div className="small-label">{bento.integration[0]}</div><h3><Lines lines={bento.integration[1]} /></h3><p>{bento.integration[2]}</p><div className="integration-art"><div className="integration-node"><Monitor /></div><div className="connect-line" /><div className="integration-node iq-node">Q</div><div className="connect-line" /><div className="integration-node"><Globe2 /></div></div></article>

@@ -24,6 +24,7 @@ const en = {
     accredited: 'invoiceQ is an Accredited Service Provider on the UAE Ministry of Finance list (No. 114413)',
     cta: 'Let’s find the right e-invoicing solution for your business.', demoBtn: 'Request a demo', visit: 'Visit invoiceQ',
   },
+  video: { kicker: 'WATCH', title: 'E-invoicing in two minutes', text: 'What is changing in the UAE, how invoiceQ works and where RM Fintech comes in.', play: 'Play the video', label: 'RM Fintech e-invoicing video', note: '' },
   deadlines: {
     label: 'UAE DEADLINES', h3: 'When does your business need to be ready?',
     groups: [
@@ -159,6 +160,7 @@ const ar = {
     accredited: 'invoiceQ مزوّد خدمة معتمد ضمن قائمة وزارة المالية الإماراتية (رقم 114413)',
     cta: 'لنجد معًا حل الفوترة الإلكترونية المناسب لأعمالك.', demoBtn: 'اطلب عرضًا توضيحيًا', visit: 'زيارة موقع invoiceQ',
   },
+  video: { kicker: 'شاهد', title: 'الفوترة الإلكترونية في دقيقتين', text: 'ما الذي يتغيّر في الإمارات، وكيف تعمل invoiceQ، وما دور RM Fintech.', play: 'تشغيل الفيديو', label: 'فيديو RM Fintech عن الفوترة الإلكترونية', note: 'الفيديو باللغة الإنجليزية' },
   deadlines: {
     label: 'المواعيد النهائية في الإمارات', h3: 'متى يجب أن تكون شركتك جاهزة؟',
     groups: [
