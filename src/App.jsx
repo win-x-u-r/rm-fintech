@@ -25,7 +25,7 @@ function Btn({ children, href, onClick, secondary = false, ...rest }) {
 }
 
 // E-invoicing questions, asked once per legal entity. Keys must match functions/api/contact.js.
-const surveyFields = [['entityName', 'text'], ['independentVat', 'choice'], ['groupVat', 'choice'], ['arSystem', 'text'], ['apSystem', 'text'], ['invoicesOut', 'number'], ['invoicesIn', 'number'], ['over50m', 'choice']];
+const surveyFields = [['entityName', 'text'], ['independentVat', 'choice'], ['groupVat', 'choice'], ['arSystem', 'text'], ['apSystem', 'text'], ['invoicesOut', 'number'], ['invoicesIn', 'number'], ['over5m', 'choice']];
 const maxEntities = 10;
 
 function Survey({ s, entities, setEntities }) {
@@ -35,7 +35,7 @@ function Survey({ s, entities, setEntities }) {
   const remove = (id) => { const rest = entities.filter((x) => x !== id); focusId.current = rest[rest.length - 1]; setEntities(rest); };
   return <div className="survey" ref={box}><div className="survey-head"><b>{s.title}</b><p>{s.intro}</p></div>
     {entities.map((id, i) => <fieldset key={id}><legend>{s.entity} {i + 1}</legend>{entities.length > 1 && <button type="button" className="survey-remove" onClick={() => remove(id)} aria-label={`${s.remove}: ${s.entity} ${i + 1}`}>{s.remove}</button>}
-      <div className="survey-grid">{surveyFields.map(([key, type]) => { const name = `${id}.${key}`; return <label key={key} className={key === 'entityName' || key === 'over50m' ? 'wide' : undefined}><span>{s.fields[key]}</span>{type === 'choice'
+      <div className="survey-grid">{surveyFields.map(([key, type]) => { const name = `${id}.${key}`; return <label key={key} className={key === 'entityName' || key === 'over5m' ? 'wide' : undefined}><span>{s.fields[key]}</span>{type === 'choice'
         ? <select name={name} defaultValue=""><option value="">{s.select}</option><option value="yes">{s.yes}</option><option value="no">{s.no}</option></select>
         : type === 'number' ? <input name={name} type="number" min="0" max="999999999" step="1" inputMode="numeric" placeholder={s.countPh} />
           : <input name={name} maxLength={150} placeholder={key === 'entityName' ? undefined : s.systemPh} />}</label>; })}</div></fieldset>)}

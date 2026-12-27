@@ -112,7 +112,7 @@ const en = {
       fields: {
         entityName: 'Legal entity name', independentVat: 'Independent VAT registration?', groupVat: 'Part of a VAT group?',
         arSystem: 'ERP/system for accounts receivable', apSystem: 'ERP/system for accounts payable',
-        invoicesOut: 'Invoices issued per year (B2B & B2G)', invoicesIn: 'Invoices received per year (B2B & B2G)', over50m: 'Annual revenue of AED 50 million or more?',
+        invoicesOut: 'Invoices issued per year (B2B & B2G)', invoicesIn: 'Invoices received per year (B2B & B2G)', over5m: 'Annual revenue of AED 5 million or more?',
       },
     },
     options: ['invoiceQ e-invoicing', 'Financial consultancy', 'Accounting & bookkeeping', 'VAT & corporate tax', 'Technology integrations', 'Other services'],
@@ -247,7 +247,7 @@ const ar = {
       fields: {
         entityName: 'اسم الكيان القانوني', independentVat: 'تسجيل مستقل في ضريبة القيمة المضافة؟', groupVat: 'ضمن مجموعة ضريبية؟',
         arSystem: 'نظام ERP للحسابات المدينة', apSystem: 'نظام ERP للحسابات الدائنة',
-        invoicesOut: 'عدد الفواتير الصادرة سنويًا (B2B وB2G)', invoicesIn: 'عدد الفواتير الواردة سنويًا (B2B وB2G)', over50m: 'هل الإيرادات السنوية 50 مليون درهم أو أكثر؟',
+        invoicesOut: 'عدد الفواتير الصادرة سنويًا (B2B وB2G)', invoicesIn: 'عدد الفواتير الواردة سنويًا (B2B وB2G)', over5m: 'هل الإيرادات السنوية 5 ملايين درهم أو أكثر؟',
       },
     },
     options: ['الفوترة الإلكترونية مع invoiceQ', 'استشارات مالية', 'المحاسبة ومسك الدفاتر', 'ضريبة القيمة المضافة وضريبة الشركات', 'التكامل التقني', 'خدمات أخرى'],

@@ -10,7 +10,7 @@ const SURVEY = [
   ['entityName', 'Legal entity name', 'text'], ['independentVat', 'Independent VAT', 'choice'], ['groupVat', 'Part of group VAT', 'choice'],
   ['arSystem', 'ERP/system - accounts receivable', 'text'], ['apSystem', 'ERP/system - accounts payable', 'text'],
   ['invoicesOut', 'Invoices OUT per year (B2B & B2G)', 'number'], ['invoicesIn', 'Invoices IN per year (B2B & B2G)', 'number'],
-  ['over50m', 'Annual revenue AED 50M or more (UAE phase 1)', 'choice'],
+  ['over5m', 'Annual revenue AED 5M or more', 'choice'],
 ];
 const VALID = { text: (v) => v.length <= 150, choice: (v) => v === 'yes' || v === 'no', number: (v) => /^\d{1,9}$/.test(v) };
 const MAX_ENTITIES = 10;

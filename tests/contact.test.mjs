@@ -26,12 +26,12 @@ test('drops bots and other sites', async () => {
   assert.equal((await run(good, env, 'https://evil.test')).status, 403);
 });
 test('adds the e-invoicing questionnaire to the email', async () => {
-  const entity = { entityName: 'Acme Trading LLC', independentVat: 'yes', groupVat: 'no', arSystem: 'SAP', apSystem: '', invoicesOut: '1200', invoicesIn: '0', over50m: 'no' };
+  const entity = { entityName: 'Acme Trading LLC', independentVat: 'yes', groupVat: 'no', arSystem: 'SAP', apSystem: '', invoicesOut: '1200', invoicesIn: '0', over5m: 'no' };
   const r = await run({ ...good, entities: [entity, { entityName: 'Acme Two' }] }); assert.equal(r.status, 200);
   const { text } = r.calls[0].body;
-  for (const line of ['Legal entity 1', 'Legal entity name: Acme Trading LLC', 'Independent VAT: Yes', 'Part of group VAT: No', 'accounts payable: -', 'Invoices OUT per year (B2B & B2G): 1200', 'Invoices IN per year (B2B & B2G): 0', 'Legal entity 2', 'Acme Two']) assert.ok(text.includes(line), line);
+  for (const line of ['Legal entity 1', 'Legal entity name: Acme Trading LLC', 'Independent VAT: Yes', 'Part of group VAT: No', 'accounts payable: -', 'Invoices OUT per year (B2B & B2G): 1200', 'Invoices IN per year (B2B & B2G): 0', 'Annual revenue AED 5M or more: No', 'Legal entity 2', 'Acme Two']) assert.ok(text.includes(line), line);
   assert.ok(!(await run(good)).calls[0].body.text.includes('QUESTIONNAIRE'));
-  for (const entities of ['x', Array(11).fill(entity), [{ ...entity, over50m: 'maybe' }], [{ ...entity, invoicesOut: '-5' }]]) assert.equal((await run({ ...good, entities })).status, 400);
+  for (const entities of ['x', Array(11).fill(entity), [{ ...entity, over5m: 'maybe' }], [{ ...entity, invoicesOut: '-5' }]]) assert.equal((await run({ ...good, entities })).status, 400);
 });
 test('reports failure instead of pretending', async () => {
   assert.equal((await run(good, {})).status, 503); assert.equal((await run(good, env, undefined, 422)).status, 502);
